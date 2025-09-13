@@ -1,0 +1,6 @@
+{
+  "files.trimTrailingWhitespaceInRegexAndStrings": false,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "editor.trimAutoWhitespace": false,
+  "editor.smartSelect.selectLeadingAndTrailingWhitespace": false
+}

@@ -15,7 +15,9 @@ classdef Model < handle
 
     methods
         function obj = Model(layers)
-            if nargin>0, obj.layers = layers; end
+            if nargin>0
+                obj.layers = layers; 
+            end
         end
 
         function [Y, caches] = forward(obj, X)

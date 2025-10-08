@@ -1,16 +1,21 @@
 classdef BCE < handle
 %NN.LOSSES.BCE Binary Cross Entropy ()   
     methods
-        function obj = untitled(inputArg1,inputArg2)
-            %UNTITLED Construct an instance of this class
-            %   Detailed explanation goes here
-            obj.Property1 = inputArg1 + inputArg2;
-        end
+        %Loss, dY 
+            function [L, dY] = forward(~, yhat, y)
+                Nb = size(y,1);
 
-        function outputArg = method1(obj,inputArg)
-            %METHOD1 Summary of this method goes here
-            %   Detailed explanation goes here
-            outputArg = obj.Property1 + inputArg;
-        end
+                epsilon = 1e-7;
+                min = epsilon;
+                max = 1 - epsilon;
+
+                yhat = min(yhat, min);
+                yhat  = max(yhat, max);
+
+
+                L = -sum(y .* log(yhat) + (1 - yhat) .* log(1 - yhat));
+                dY  = (yhat - y) / Nb;
+                     
+            end
     end
 end

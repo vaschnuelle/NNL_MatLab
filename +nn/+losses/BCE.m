@@ -6,11 +6,11 @@ classdef BCE < handle
                 Nb = size(y,1);
 
                 epsilon = 1e-7;
-                min = epsilon;
-                max = 1 - epsilon;
+                min_val = epsilon;
+                max_val = 1 - epsilon;
 
-                yhat = min(yhat, min);
-                yhat  = max(yhat, max);
+                yhat = min(yhat, min_val);
+                yhat  = max(yhat, max_val);
 
 
                 L = -sum(y .* log(yhat) + (1 - yhat) .* log(1 - yhat));

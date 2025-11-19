@@ -10,13 +10,12 @@ classdef BCE < handle
 
                 % Prevents log(0)
                 epsilon = 1e-7;
-                min = epsilon;
-                max = 1 - epsilon;
+                prac_min = epsilon;
+                prac_max = 1 - epsilon;
 
                 % Predictions must be within min/max range
-                yhat = min(yhat, min);
-                yhat  = max(yhat, max);
-
+                yhat = min(yhat, prac_min);
+                yhat  = max(yhat, prac_max);
                 % BCE loss: -mean(y*log(yhat) + (1-y)*log(1-yhat))
                 L = -sum(y .* log(yhat) + (1 - yhat) .* log(1 - yhat));
                 dY  = (yhat - y) / Nb;
